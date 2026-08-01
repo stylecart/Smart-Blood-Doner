@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Blood Donor</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:#f5fbfb;
+color:#333;
+}
+
+header{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+padding:18px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(255,255,255,.95);
+box-shadow:0 3px 12px rgba(0,0,0,.08);
+z-index:1000;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+color:#2b7a78;
+}
+
+nav a{
+text-decoration:none;
+color:#444;
+margin-left:25px;
+font-weight:600;
+transition:.3s;
+}
+
+nav a:hover{
+color:#2b7a78;
+}
+
+.hero{
+height:100vh;
+background:
+linear-gradient(rgba(18,56,72,.45),rgba(18,56,72,.45)),
+url("images/hospital.jpg");
+background-size:cover;
+background-position:center;
+display:flex;
+align-items:center;
+padding:0 8%;
+}
+
+.hero-content{
+max-width:600px;
+color:#fff;
+}
+
+.hero-content h1{
+font-size:58px;
+margin-bottom:20px;
+line-height:1.2;
+}
+
+.hero-content p{
+font-size:18px;
+line-height:1.8;
+margin-bottom:30px;
+}
+
+.btn{
+display:inline-block;
+padding:15px 35px;
+border-radius:35px;
+text-decoration:none;
+background:#2b7a78;
+color:#fff;
+margin-right:15px;
+transition:.3s;
+}
+
+.btn:hover{
+background:#205f5d;
+}
+
+.btn-outline{
+background:#fff;
+color:#2b7a78;
+}
+
+.btn-outline:hover{
+background:#e8f7f7;
+}
+/*======================
+   BLOOD GROUPS
+======================*/
+
+.blood-groups{
+padding:90px 8%;
+background:#eef9f9;
+text-align:center;
+}
+
+.blood-groups h2{
+font-size:40px;
+color:#2b7a78;
+margin-bottom:15px;
+}
+
+.blood-groups p{
+color:#666;
+margin-bottom:45px;
+font-size:17px;
+}
+
+.group-container{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:20px;
+}
+
+.group{
+background:#ffffff;
+padding:25px;
+border-radius:18px;
+box-shadow:0 8px 18px rgba(0,0,0,.08);
+font-size:28px;
+font-weight:bold;
+color:#2b7a78;
+transition:.3s;
+cursor:pointer;
+}
+
+.group:hover{
+background:#2b7a78;
+color:#fff;
+transform:translateY(-8px);
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">Smart Blood Donor</div>
+
+<nav>
+<a href="#">Home</a>
+<a href="#">About</a>
+<a href="#">Donate</a>
+<a href="#">Find Blood</a>
+<a href="#">Contact</a>
+</nav>
+
+</header>
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>Donate Blood,<br>Save a Life</h1>
+
+<p>
+Every blood donation can save lives. Join our community of donors
+and help patients in need with a safe and reliable blood donation system.
+</p>
+
+<a href="#" class="btn">Become a Donor</a>
+<a href="#" class="btn btn-outline">Find Blood</a>
+
+</div>
+
+</section>
+<!-- Blood Groups Section -->
+
+<section class="blood-groups">
+
+<h2>Available Blood Groups</h2>
+
+<p>Select the required blood group.</p>
+
+<div class="group-container">
+
+<div class="group">A+</div>
+<div class="group">A-</div>
+<div class="group">B+</div>
+<div class="group">B-</div>
+
+<div class="group">AB+</div>
+<div class="group">AB-</div>
+<div class="group">O+</div>
+<div class="group">O-</div>
+
+</div>
+
+</section>
+<section class="request">
+
+<h2>Emergency Blood Request</h2>
+
+<p>Fill out the form below if you urgently need blood.</p>
+
+<form>
+
+<input type="text" placeholder="Full Name" required>
+
+<input type="tel" placeholder="Phone Number" required>
+
+<select required>
+<option>Select Blood Group</option>
+<option>A+</option>
+<option>A-</option>
+<option>B+</option>
+<option>B-</option>
+<option>AB+</option>
+<option>AB-</option>
+<option>O+</option>
+<option>O-</option>
+</select>
+
+<textarea placeholder="Enter Hospital Name & Address"></textarea>
+
+<button onclick="requestBlood()">Submit Request</button>
+
+</form>
+
+</section>
+<section class="contact">
+
+<h2>Contact Us</h2>
+
+<p>We're here to help you 24/7.</p>
+
+<div class="contact-box">
+
+<div class="box">
+<h3>📍 Address</h3>
+<p>Pakistan</p>
+</div>
+
+<div class="box">
+<h3>📞 Phone</h3>
+<p>03340796450</p>
+</div>
+
+<div class="box">
+<h3>📧 Email</h3>
+<p>jaweriag532@gmail.com</p>
+</div>
+
+</div>
+
+</section>
+
+
+<footer>
+
+<p>© 2026 Smart Blood Donor | All Rights Reserved.</p>
+
+</footer>
+<script>
+
+function showMessage(){
+    alert("Thank you for contacting Smart Blood Donor. We will help you soon.");
+}
+function requestBlood(){
+    alert("Your blood request has been submitted successfully. We will contact you soon.");
+}
+</script>
+</body>
+</html>
+<!-- ===== WHY CHOOSE US ===== -->
+
+<style>
+
+.why{
+padding:90px 8%;
+background:#ffffff;
+text-align:center;
+}
+
+.why h2{
+font-size:40px;
+color:#2b7a78;
+margin-bottom:15px;
+}
+
+.why p{
+color:#666;
+margin-bottom:50px;
+font-size:17px;
+}
+
+.cards{
+display:flex;
+justify-content:space-between;
+gap:25px;
+flex-wrap:wrap;
+}
+
+.card{
+flex:1;
+min-width:220px;
+background:#f7ffff;
+padding:30px;
+border-radius:18px;
+box-shadow:0 8px 20px rgba(0,0,0,.08);
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+.card h3{
+color:#2b7a78;
+margin-bottom:15px;
+}
+
+.card p{
+font-size:15px;
+line-height:1.7;
+color:#555;
+}
+/*======================
+   EMERGENCY REQUEST
+======================*/
+
+.request{
+padding:90px 8%;
+background:#ffffff;
+text-align:center;
+}
+
+.request h2{
+font-size:40px;
+color:#2b7a78;
+margin-bottom:15px;
+}
+
+.request p{
+color:#666;
+margin-bottom:40px;
+}
+
+.request form{
+max-width:700px;
+margin:auto;
+}
+
+.request input,
+.request select,
+.request textarea{
+width:100%;
+padding:15px;
+margin:10px 0;
+border:1px solid #ccc;
+border-radius:10px;
+font-size:16px;
+outline:none;
+}
+
+.request textarea{
+height:120px;
+resize:none;
+}
+
+.request button{
+background:#2b7a78;
+color:#fff;
+border:none;
+padding:15px 40px;
+border-radius:30px;
+font-size:17px;
+cursor:pointer;
+transition:.3s;
+}
+
+.request button:hover{
+background:#205f5d;
+}
+/*======================
+   CONTACT & FOOTER
+======================*/
+
+.contact{
+    padding:90px 8%;
+    background:#eef9f9;
+    text-align:center;
+}
+
+.contact h2{
+    font-size:40px;
+    color:#2b7a78;
+    margin-bottom:15px;
+}
+
+.contact p{
+    font-size:17px;
+    color:#666;
+    margin-bottom:40px;
+}
+
+.contact-box{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.box{
+    background:white;
+    padding:30px;
+    border-radius:18px;
+    box-shadow:0 8px 18px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.box:hover{
+    transform:translateY(-8px);
+}
+
+.box h3{
+    color:#2b7a78;
+    margin-bottom:10px;
+}
+
+footer{
+    background:#2b7a78;
+    color:white;
+    text-align:center;
+    padding:25px;
+    font-size:15px;
+}
+@media(max-width:768px){
+
+    .contact-box{
+        grid-template-columns:1fr;
+    }
+
+    .box{
+        margin-bottom:20px;
+    }
+
+    .contact h2{
+        font-size:30px;
+    }
+
+}
+</style>
+
+
+<section class="why">
+
+<h2>Why Choose Us?</h2>
+
+<p>Your trusted platform for safe and quick blood donation.</p>
+
+<div class="cards">
+
+<div class="card">
+<h3>Verified Donors</h3>
+<p>All registered donors are verified to ensure safe blood donation.</p>
+</div>
+
+<div class="card">
+<h3>24/7 Support</h3>
+<p>Emergency blood requests can be submitted anytime.</p>
+</div>
+
+<div class="card">
+<h3>Quick Response</h3>
+<p>Find blood donors quickly with our smart system.</p>
+</div>
+
+<div class="card">
+<h3>Secure Service</h3>
+<p>Your personal information remains protected and confidential.</p>
+</div>
+
+</div>
+
+</section>
